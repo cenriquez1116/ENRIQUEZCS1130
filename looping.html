@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS 1130 - Assignment #3 Looping</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <a href="index.html">HOME</a>
+    <a href="conversion.html">Assignment #1</a>
+    <a href="incometax.html">Assignment #2</a>
+    <a href="looping.html">Assignment #3</a>
+    <a href="payroll.html">Assignment #4</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <h1>Assignment #3 - Factorial, Sum, Average</h1>
+    <p>Compute Factorial (While Loop), Sum (Do While Loop), and Average (For Loop) of first N natural numbers.</p>
+
+    <div class="assignment-card">
+      <div class="input-group">
+        <label>Enter a number:</label>
+        <input id="n" type="number" placeholder="Enter N">
+      </div>
+
+      <div class="input-group">
+        <button onclick="factorial()">Factorial (While)</button>
+        <button onclick="sum()">Sum (Do While)</button>
+        <button onclick="average()">Average (For)</button>
+      </div>
+
+      <h3 id="result"></h3>
+    </div>
+
+    <a class="btn" href="index.html">Back to Main Page</a>
+  </div>
+
+  <script>
+  function factorial() {
+    let n = document.getElementById("n").value * 1;
+    let i = 1, f = 1;
+    while (i <= n) { f *= i; i++; }
+    document.getElementById("result").innerHTML = "Factorial: " + f;
+  }
+
+  function sum() {
+    let n = document.getElementById("n").value * 1;
+    let s = 0, i = 1;
+    do { s += i; i++; } while (i <= n);
+    document.getElementById("result").innerHTML = "Sum of first " + n + " numbers: " + s;
+  }
+
+  function average() {
+    let n = document.getElementById("n").value * 1;
+    let s = 0;
+    for (let i = 1; i <= n; i++) s += i;
+    let avg = s / n;
+    document.getElementById("result").innerHTML = "Average of first " + n + " numbers: " + avg.toFixed(2);
+  }
+  </script>
+</body>
+</html>

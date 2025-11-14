@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS 1130 - Assignment #4 Simple Payroll</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <a href="index.html">HOME</a>
+    <a href="conversion.html">Assignment #1</a>
+    <a href="incometax.html">Assignment #2</a>
+    <a href="looping.html">Assignment #3</a>
+    <a href="payroll.html">Assignment #4</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <h1>Assignment #4 - Simple Payroll</h1>
+    <p>Manage employees and calculate gross/net pay.</p>
+
+    <div class="assignment-card">
+      <div class="input-group">
+        <label>Employee Name:</label>
+        <input id="name" type="text" placeholder="Enter name">
+      </div>
+      <div class="input-group">
+        <label>Days Worked:</label>
+        <input id="days" type="number" placeholder="Days">
+      </div>
+      <div class="input-group">
+        <label>Daily Rate:</label>
+        <input id="rate" type="number" placeholder="Rate">
+      </div>
+      <div class="input-group">
+        <label>Deductions:</label>
+        <input id="deduct" type="number" placeholder="Deductions">
+      </div>
+      <div class="input-group">
+        <button onclick="addEmployee()">Add Employee</button>
+        <button onclick="deleteEmployee()">Delete Employee</button>
+      </div>
+
+      <table id="payrollTable">
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Employee Name</th>
+            <th>Days Worked</th>
+            <th>Daily Rate</th>
+            <th>Gross Pay</th>
+            <th>Deductions</th>
+            <th>Net Pay</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <a class="btn" href="index.html">Back to Main Page</a>
+  </div>
+
+  <script>
+  let employees = [];
+
+  function addEmployee() {
+    let name = document.getElementById('name').value;
+    let days = document.getElementById('days').value * 1;
+    let rate = document.getElementById('rate').value * 1;
+    let deduct = document.getElementById('deduct').value * 1;
+    let gross = days * rate;
+    let net = gross - deduct;
+
+    employees.push({name, days, rate, gross, deduct, net});
+    renderTable();
+  }
+
+  function deleteEmployee() {
+    let line = prompt('Enter the Line Number to delete:');
+    let index = line - 1;
+    if (index >= 0 && index < employees.length) {
+      employees.splice(index, 1);
+      renderTable();
+    } else {
+      alert('Invalid Line Number');
+    }
+  }
+
+  function renderTable() {
+    let tbody = document.querySelector('#payrollTable tbody');
+    tbody.innerHTML = '';
+    for (let i = 0; i < employees.length; i++) {
+      let e = employees[i];
+      tbody.innerHTML += 
+        `<tr>
+          <td>${i+1}</td>
+          <td>${e.name}</td>
+          <td>${e.days}</td>
+          <td>${e.rate}</td>
+          <td>${e.gross}</td>
+          <td>${e.deduct}</td>
+          <td>${e.net}</td>
+        </tr>`;
+    }
+  }
+  </script>
+</body>
+</html>
